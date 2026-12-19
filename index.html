@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Yan's Gameplay - Main Seru, Harga Santai</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <!-- Kelas yang dipakai berulang -->
+    <style type="text/tailwindcss">
+      .inp {
+        @apply w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-sm;
+      }
+      .btn {
+        @apply px-8 py-3.5 rounded-full bg-blue-600 hover:bg-blue-500 text-white font-semibold text-center cursor-pointer;
+      }
+      .card {
+        @apply bg-slate-900 border border-slate-800 rounded-3xl;
+      }
+      .sec {
+        @apply py-20 px-6;
+      }
+      .ttl {
+        @apply text-3xl font-extrabold text-white text-center;
+      }
+    </style>
+  </head>
+
+  <body class="bg-slate-950 text-slate-200 antialiased">
+    <!-- ================= NAVBAR ================= -->
+    <header class="sticky top-0 z-50 bg-slate-950/90 backdrop-blur-md border-b border-slate-800">
+      <nav class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-3">
+          <img src="PS 6.jpg" alt="Logo" class="w-11 h-11 rounded-full bg-white object-cover" />
+          <span class="text-lg font-extrabold text-white">
+            Yan's <span class="text-blue-500">Gameplay</span>
+          </span>
+        </a>
+
+        <div id="links" class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-400"></div>
+
+        <button id="menu-btn" class="md:hidden p-2 text-2xl" aria-label="Menu">☰</button>
+      </nav>
+
+      <div id="mobile-menu" class="hidden md:hidden border-t border-slate-800 px-6 py-4 space-y-3 text-slate-300"></div>
+    </header>
+
+    <!-- ================= HERO ================= -->
+    <section class="sec md:py-28 bg-linear-to-br from-blue-900/30 to-violet-900/30">
+      <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-6 text-center md:text-left">
+          <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight">
+            Main seru, <span class="text-blue-400">harga santai.</span>
+          </h1>
+          <p class="text-lg text-slate-400">
+            Nikmati PlayStation 5, paket GTA VI, dan berbagai game seru dengan harga ramah kantong.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+            <a href="#booking" class="btn">Booking lewat WhatsApp</a>
+            <a href="#menu" class="btn bg-transparent! border border-slate-700">Lihat Menu</a>
+          </div>
+        </div>
+
+        <div class="w-72 h-72 md:w-96 md:h-96 mx-auto rounded-full bg-white overflow-hidden shadow-2xl shadow-blue-500/30">
+          <img src="PS 6.jpg" alt="Logo Yan's Gameplay" class="w-full h-full object-cover" />
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TENTANG ================= -->
+    <section id="tentang" class="sec max-w-3xl mx-auto text-center space-y-4">
+      <h2 class="ttl">Tempat bermain yang nyaman</h2>
+      <p class="text-slate-400">
+        Buka setiap hari 10.00 – 23.00 WIB dengan PlayStation 5 + DualSense.
+        Booking mudah lewat WhatsApp, bayar tunai atau QRIS.
+      </p>
+    </section>
+
+    <!-- ================= MENU (diisi oleh JavaScript) ================= -->
+    <section id="menu" class="sec bg-slate-900/50 border-y border-slate-800">
+      <div class="max-w-6xl mx-auto space-y-10">
+        <h2 class="ttl">Pilihan Paket</h2>
+        <div id="menu-list" class="grid md:grid-cols-3 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- ================= ULASAN ================= -->
+    <section id="ulasan" class="sec max-w-3xl mx-auto space-y-6">
+      <h2 class="ttl">Ulasan Pemain</h2>
+      <div id="review-list" class="grid gap-4"></div>
+
+      <form id="review-form" class="card p-6 space-y-4">
+        <select id="r-rating" class="inp"></select>
+        <input id="r-name" placeholder="Nama (opsional)" class="inp" />
+        <textarea id="r-comment" required rows="3" placeholder="Pengalaman bermain..." class="inp"></textarea>
+        <button class="btn">Kirim Rating</button>
+      </form>
+    </section>
+
+    <!-- ================= CARA BOOKING (diisi oleh JavaScript) ================= -->
+    <section id="cara-booking" class="sec bg-slate-900/50 border-y border-slate-800">
+      <div class="max-w-3xl mx-auto space-y-6">
+        <h2 class="ttl">Cara Booking</h2>
+        <ol id="steps" class="space-y-3"></ol>
+      </div>
+    </section>
+
+    <!-- ================= BOOKING ================= -->
+    <section id="booking" class="sec">
+      <form id="order-form" class="card max-w-xl mx-auto p-8 space-y-5">
+        <h2 class="ttl">Booking Yan's Gameplay</h2>
+
+        <input id="o-name" required placeholder="Nama pelanggan" class="inp" />
+
+        <div id="order-items" class="space-y-3"></div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <input id="o-date" type="date" required class="inp" />
+          <input id="o-time" type="time" required class="inp" />
+        </div>
+
+        <textarea id="o-note" rows="2" placeholder="Catatan tambahan..." class="inp"></textarea>
+
+        <div class="flex justify-between items-center border-t border-slate-800 pt-4">
+          <span>Total Pembayaran</span>
+          <b id="total" class="text-2xl text-blue-400">Rp 0</b>
+        </div>
+
+        <button class="btn w-full">Kirim Booking ke WhatsApp</button>
+        <p id="order-error" class="hidden text-sm text-red-400">
+          Pilih minimal satu paket terlebih dahulu.
+        </p>
+
+        <img src="/images/qris.jpeg" alt="QRIS" class="w-40 mx-auto rounded-xl bg-white" onerror="this.remove()" />
+      </form>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-slate-900 border-t border-slate-800 py-10 text-center space-y-3">
+      <div class="font-extrabold text-white text-lg">Yan's Gameplay</div>
+      <a href="https://wa.me/6287846564491" target="_blank" rel="noopener" class="text-blue-400">
+        WhatsApp: 087846564491
+      </a>
+      <p class="text-xs text-slate-500">© 2026 Yan's Gameplay. Seluruh hak cipta dilindungi.</p>
+    </footer>
+
+    <!-- ================= JAVASCRIPT ================= -->
+    <script>
+      // ---------- Pengaturan & data (ubah di sini) ----------
+      const WA = "6287846564491"; // format 62, tanpa + dan tanpa 0 di depan
+
+      // [nama paket, harga per jam, gambar, label kecil]
+      const items = [
+        ["Rental PS5 Reguler", 10000, "/images/gta-vi-cover.webp", "Bisa main berdua"],
+        ["Paket Main GTA VI", 15000, "/images/gta-vi-cover.webp", "Paket favorit"],
+        ["Paket Main Bareng", 8000, "/images/gamepad-logo.webp", "Hemat ramai-ramai"],
+      ];
+
+      const nav = [
+        ["tentang", "Tentang"],
+        ["menu", "Menu"],
+        ["ulasan", "Ulasan"],
+        ["cara-booking", "Cara Booking"],
+        ["booking", "Booking"],
+      ];
+
+      const steps = [
+        ["Pilih Paket", "Tentukan paket dan durasi bermain."],
+        ["Isi Form", "Masukkan nama, tanggal, dan jam bermain."],
+        ["Kirim WhatsApp", "Kirim pesan booking lewat WhatsApp."],
+        ["Datang & Bermain", "Datang sesuai jadwal dan nikmati permainan."],
+      ];
+
+      // ---------- Fungsi bantu ----------
+      const $ = (id) => document.getElementById(id);
+      const rp = (n) => "Rp " + n.toLocaleString("id-ID");
+      const esc = (s) => s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+
+      // ---------- Navbar ----------
+      const navHTML = nav
+        .map(([id, text]) => `<a href="#${id}" class="block hover:text-blue-400">${text}</a>`)
+        .join("");
+      $("links").innerHTML = navHTML;
+      $("mobile-menu").innerHTML = navHTML;
+      $("menu-btn").onclick = () => $("mobile-menu").classList.toggle("hidden");
+
+      // ---------- Kartu menu ----------
+      $("menu-list").innerHTML = items
+        .map(
+          ([nama, harga, gambar, label]) => `
+          <article class="card overflow-hidden hover:border-blue-500/60 hover:-translate-y-1 transition-all">
+            <img src="${gambar}" alt="${nama}" class="w-full h-56 object-cover bg-white" />
+            <div class="p-6 space-y-2">
+              <h3 class="text-xl font-bold text-white">${nama}</h3>
+              <div class="text-2xl font-extrabold text-blue-400">
+                ${rp(harga)} <span class="text-sm text-slate-500">/ jam</span>
+              </div>
+              <div class="text-xs text-blue-300">${label}</div>
+            </div>
+          </article>`
+        )
+        .join("");
+
+      // ---------- Langkah booking ----------
+      $("steps").innerHTML = steps
+        .map(
+          ([judul, isi], i) => `
+          <li class="card flex gap-4 p-5">
+            <span class="w-9 h-9 shrink-0 rounded-full bg-blue-600 text-white font-bold flex items-center justify-center">${i + 1}</span>
+            <div>
+              <b class="text-white">${judul}</b>
+              <p class="text-sm text-slate-400">${isi}</p>
+            </div>
+          </li>`
+        )
+        .join("");
+
+      // ---------- Form booking ----------
+      const qty = items.map(() => 0);
+      const total = () => items.reduce((sum, item, i) => sum + item[1] * qty[i], 0);
+
+      $("order-items").innerHTML = items
+        .map(
+          ([nama, harga], i) => `
+          <div class="flex items-center justify-between p-4 rounded-xl bg-slate-950 border border-slate-800">
+            <div>
+              <div class="font-semibold text-white text-sm">${nama}</div>
+              <div class="text-xs text-slate-500">${rp(harga)} per jam</div>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" data-i="${i}" data-d="-1" class="w-8 h-8 rounded-full bg-slate-800">−</button>
+              <span id="q${i}" class="w-6 text-center font-bold">0</span>
+              <button type="button" data-i="${i}" data-d="1" class="w-8 h-8 rounded-full bg-blue-600">+</button>
+            </div>
+          </div>`
+        )
+        .join("");
+
+      $("order-items").onclick = (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        const i = +btn.dataset.i;
+        qty[i] = Math.max(0, qty[i] + +btn.dataset.d);
+        $("q" + i).textContent = qty[i];
+        $("total").textContent = rp(total());
+      };
+
+      $("order-form").onsubmit = (e) => {
+        e.preventDefault();
+        $("order-error").classList.toggle("hidden", total() > 0);
+        if (!total()) return;
+
+        const lines = items
+          .map((item, i) => qty[i] && `- ${item[0]}: ${qty[i]} jam`)
+          .filter(Boolean);
+
+        const msg = [
+          "Halo Yan's Gameplay, saya mau booking:",
+          `Nama: ${$("o-name").value}`,
+          `Tanggal: ${$("o-date").value}`,
+          `Jam mulai: ${$("o-time").value}`,
+          ...lines,
+          `Total: ${rp(total())}`,
+          $("o-note").value && `Catatan: ${$("o-note").value}`,
+        ]
+          .filter(Boolean)
+          .join("\n");
+
+        window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, "_blank");
+      };
+
+      // ---------- Ulasan (disimpan di browser pengunjung) ----------
+      $("r-rating").innerHTML = [5, 4, 3, 2, 1]
+        .map((n) => `<option value="${n}">${"★".repeat(n)} ${n} Bintang</option>`)
+        .join("");
+
+      let reviews = [];
+      try {
+        reviews = JSON.parse(localStorage.getItem("yg-reviews") || "[]");
+      } catch {}
+
+      const drawReviews = () => {
+        $("review-list").innerHTML = reviews.length
+          ? reviews
+              .map(
+                (r) => `
+                <div class="card p-5">
+                  <div class="text-amber-400">${"★".repeat(r.rating)}</div>
+                  <p class="text-sm mt-1">${esc(r.comment)}</p>
+                  <div class="text-xs text-slate-500 mt-1">${esc(r.name || "Anonim")}</div>
+                </div>`
+              )
+              .join("")
+          : `<p class="text-center text-slate-500">Belum ada ulasan. Jadilah yang pertama!</p>`;
+      };
+
+      $("review-form").onsubmit = (e) => {
+        e.preventDefault();
+        reviews.unshift({
+          rating: +$("r-rating").value,
+          name: $("r-name").value,
+          comment: $("r-comment").value,
+        });
+        try {
+          localStorage.setItem("yg-reviews", JSON.stringify(reviews));
+        } catch {}
+        e.target.reset();
+        drawReviews();
+      };
+
+      drawReviews();
+    </script>
+  </body>
+</html>
